@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="bg">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cowboy Mail - montage_cowboy@cowboy.bg</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="#" aria-label="Cowboy Mail">
+          <img src="assets/cowboy-mail-logo.png" alt="">
+          <span>
+            <strong>Cowboy Mail</strong>
+            <small>cowboy.bg</small>
+          </span>
+        </a>
+
+        <button class="compose-main" data-compose>
+          <span class="icon">✎</span>
+          Ново писмо
+        </button>
+
+        <nav class="folders" aria-label="Папки">
+          <button class="folder active" data-folder="inbox">
+            <span>Входящи</span>
+            <b>6</b>
+          </button>
+          <button class="folder" data-folder="forwarded">
+            <span>От ABV</span>
+            <b>3</b>
+          </button>
+          <button class="folder" data-folder="sent">
+            <span>Изпратени</span>
+            <b>2</b>
+          </button>
+          <button class="folder" data-folder="drafts">
+            <span>Чернови</span>
+            <b>1</b>
+          </button>
+        </nav>
+
+        <section class="account">
+          <span class="avatar">MC</span>
+          <div>
+            <strong>Montage Cowboy</strong>
+            <small>montage_cowboy@cowboy.bg</small>
+          </div>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Custom домейн поща</p>
+            <h1>montage_cowboy@cowboy.bg</h1>
+          </div>
+          <div class="search-wrap">
+            <span class="icon">⌕</span>
+            <input id="search" type="search" placeholder="Търси писма, имейли, теми">
+          </div>
+        </header>
+
+        <section class="status-strip">
+          <article>
+            <span class="status-dot live"></span>
+            <div>
+              <strong>Активен адрес</strong>
+              <small>Изпращане като montage_cowboy@cowboy.bg</small>
+            </div>
+          </article>
+          <article>
+            <span class="status-dot sync"></span>
+            <div>
+              <strong>ABV пренасочване</strong>
+              <small>montage_cowboy@abv.bg → cowboy.bg</small>
+            </div>
+          </article>
+          <article>
+            <span class="status-dot signed"></span>
+            <div>
+              <strong>Брандиран подпис</strong>
+              <small>Лого + custom домейн във всяко писмо</small>
+            </div>
+          </article>
+        </section>
+
+        <div class="mail-layout">
+          <section class="mail-list" aria-label="Списък с писма">
+            <div class="list-head">
+              <h2 id="folder-title">Входящи</h2>
+              <button class="ghost-btn" id="refresh">⟳</button>
+            </div>
+            <div id="messages" class="messages"></div>
+          </section>
+
+          <section class="reader" aria-live="polite">
+            <div id="empty-state" class="empty-state hidden">
+              <img src="assets/cowboy-mail-logo.png" alt="">
+              <h2>Избери писмо</h2>
+              <p>Тук ще се отвори съдържанието, с брандиран изглед за cowboy.bg.</p>
+            </div>
+
+            <article id="message-view" class="message-view">
+              <div class="message-actions">
+                <button title="Отговор">↩</button>
+                <button title="Препрати">↪</button>
+                <button title="Архив">□</button>
+              </div>
+              <p class="tag" id="message-tag">Входящо</p>
+              <h2 id="message-subject"></h2>
+              <div class="message-meta">
+                <span id="message-from"></span>
+                <time id="message-time"></time>
+              </div>
+              <div id="message-body" class="message-body"></div>
+            </article>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="compose-modal">
+      <form method="dialog" class="compose">
+        <header>
+          <div>
+            <p class="eyebrow">Изпращане като</p>
+            <h2>montage_cowboy@cowboy.bg</h2>
+          </div>
+          <button value="close" class="close-btn" aria-label="Затвори">×</button>
+        </header>
+
+        <label>
+          До
+          <input value="client@example.com">
+        </label>
+        <label>
+          Тема
+          <input value="Оферта от Montage Cowboy">
+        </label>
+        <label>
+          Съобщение
+          <textarea rows="8">Здравейте,
+
+Изпращам Ви информацията от монтажния екип.
+
+Поздрави,</textarea>
+        </label>
+
+        <section class="signature">
+          <img src="assets/cowboy-mail-logo.png" alt="">
+          <div>
+            <strong>Montage Cowboy</strong>
+            <span>montage_cowboy@cowboy.bg</span>
+            <small>Изпратено през Cowboy Mail</small>
+          </div>
+        </section>
+
+        <footer>
+          <button value="draft" class="secondary">Запази</button>
+          <button value="send" class="primary">Изпрати</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>
